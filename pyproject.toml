@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beatcut"
+version = "1.0.0"
+description = "Turn raw phone clips and a song into a beat-synced HDR vertical reel."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "Pillow>=9"]
+
+[project.scripts]
+beatcut = "beatcut.cli:main"
+
+[tool.setuptools]
+packages = ["beatcut"]

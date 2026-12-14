@@ -1,0 +1,17 @@
+{
+  "clips_dir": "clips",
+  "song": { "path": "song.mp3", "start": 11.0 },
+  "output": "out/reel.mp4",
+  "title": {
+    "color": [250, 244, 232],
+    "lines": [
+      { "text": "THE", "size": 50, "y": 800, "tracking": 16 },
+      { "text": "violet reverie", "size": 120, "y": 940 }
+    ]
+  },
+  "shots": [
+    { "clip": "wide.mov", "beats": 4, "speed": 0.8 },
+    { "clip": "detail.mov", "start": 1.5, "beats": 6, "speed": 0.5 }
+  ],
+  "outro": { "color": [246, 232, 208], "logo": "logo.png", "beats": 4 }
+}
