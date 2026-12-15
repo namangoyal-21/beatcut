@@ -6,7 +6,7 @@
 
 **No timeline. No dragging clips. No cloud. No subscription.**
 
-![tests](https://img.shields.io/badge/tests-11_passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-12_passing-brightgreen)
 ![python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![deps](https://img.shields.io/badge/dependencies-NumPy_%2B_Pillow-orange)
 ![license](https://img.shields.io/badge/license-MIT-black)
@@ -40,7 +40,8 @@ into true HDR and ships a 60 fps reel, all on your own machine.
 ## Quick start
 
 ```bash
-brew install ffmpeg            # or: apt-get install ffmpeg
+brew install python ffmpeg     # needs Python 3.9+ and FFmpeg 6.0+
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
 python examples/make_demo.py demo    # synthetic clips + drum loop, nothing to download

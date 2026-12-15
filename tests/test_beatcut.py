@@ -90,6 +90,18 @@ class EndToEndTests(unittest.TestCase):
         grid = beats.analyze(self.settings["song"]["path"])
         self.assertAlmostEqual(grid.bpm, 96, delta=1)
 
+    def test_phone_rotation_flag_does_not_turn_the_reel(self):
+        clips = Path(self.settings["clips_dir"])
+        for number, path in enumerate(sorted(clips.glob("clip*.mp4"))):
+            turned = Path(self.scratch.name, "turned%d.mp4" % number)
+            ffmpeg.run(["-display_rotation:v:0", "180", "-i", path, "-c", "copy", turned])
+            turned.replace(path)
+        render.render(self.settings)
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",
+                              "stream_side_data=rotation", "-of", "csv=p=0", self.settings["output"]],
+                             check=True, stdout=subprocess.PIPE).stdout
+        self.assertIn(out.strip(), (b"", b"0"))
+
     def test_render_has_planned_length(self):
         _, shots, total = render.render(self.settings)
         self.assertEqual(len(shots), 3)

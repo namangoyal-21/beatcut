@@ -75,7 +75,8 @@ def render_outro(outro, size):
     if outro.get("logo"):
         logo = Image.open(outro["logo"]).convert("RGBA")
         target = int(width * 0.55)
-        logo = logo.resize((target, max(1, round(logo.height * target / logo.width))), Image.LANCZOS)
+        ratio = min(target / logo.width, height * 0.15 / logo.height)  # tall logos must clear the caption
+        logo = logo.resize((max(1, round(logo.width * ratio)), max(1, round(logo.height * ratio))), Image.LANCZOS)
         card.alpha_composite(logo, ((width - logo.width) // 2, (height - logo.height) // 2))
     if outro.get("text"):
         font = load_font(outro.get("font"), round(42 * width / 1080))

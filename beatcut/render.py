@@ -84,7 +84,8 @@ def render(config):
                    + pick_encoder() + ["-tag:v", "hvc1", "-an", video])
 
         fade = "afade=t=in:d=0.1,afade=t=out:st=%.3f:d=1.8:curve=qua" % (total - 1.8)
-        ffmpeg.run(["-i", video, "-ss", "%.4f" % grid.first, "-t", "%.4f" % total, "-i", config["song"]["path"],
+        # frames are already upright; a leaked phone rotation flag would turn the reel sideways
+        ffmpeg.run(["-display_rotation:v:0", "0", "-i", video, "-ss", "%.4f" % grid.first, "-t", "%.4f" % total, "-i", config["song"]["path"],
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-tag:v", "hvc1", "-af", fade,
                     "-c:a", "aac", "-b:a", "256k", "-t", "%.4f" % total, "-movflags", "+faststart", output])
     return grid, shots, total
